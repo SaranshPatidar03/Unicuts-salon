@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+/*
+ * Unicuts Salon — Luxury Black, Gold & Cream Design Tokens
+ * Beginners can adjust brand colors here and the entire site updates.
+ */
+:root {
+  --obsidian: #0b0a09;
+  --obsidian-soft: #141210;
+  --charcoal: #1b1815;
+  --charcoal-border: #2c2620;
+  --gold: #c9a45c;
+  --gold-light: #e0c383;
+  --gold-dark: #9c7938;
+  --cream: #f8f4ec;
+  --cream-soft: #efe8da;
+  --cream-border: #ddd3c2;
+  --ink: #1c1814;
+  --ink-muted: #61584d;
+  --sand: #b9ae9e;
+  --background: var(--obsidian);
+  --foreground: var(--cream);
+
+  /*
+   * Centralized Shadow & Elevation System (Dark Obsidian Default)
+   * Layered box-shadows tuned for subtle, dimensional luxury — never neon.
+   */
+  --shadow-soft:
+    0 2px 6px rgba(0, 0, 0, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.18);
+  --shadow-card:
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 14px 32px rgba(0, 0, 0, 0.22);
+  --shadow-elevated:
+    0 8px 20px rgba(0, 0, 0, 0.34),
+    0 22px 48px rgba(0, 0, 0, 0.28);
+  --shadow-floating:
+    0 6px 16px rgba(0, 0, 0, 0.32),
+    0 20px 52px rgba(0, 0, 0, 0.42);
+  --shadow-gold:
+    0 4px 14px rgba(0, 0, 0, 0.3),
+    0 8px 24px rgba(201, 164, 92, 0.16);
+  --shadow-gold-hover:
+    0 6px 18px rgba(0, 0, 0, 0.34),
+    0 12px 32px rgba(201, 164, 92, 0.26);
+  --shadow-glass:
+    inset 0 1px 0 var(--glass-highlight-top),
+    inset 0 -1px 0 var(--glass-highlight-bottom),
+    0 10px 28px rgba(0, 0, 0, 0.32),
+    0 24px 56px rgba(0, 0, 0, 0.42);
+  --shadow-modal:
+    inset 0 1px 0 rgba(255, 248, 230, 0.2),
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 34px 80px rgba(0, 0, 0, 0.56);
+
+  /*
+   * Tiered Frosted Glass & Optical Liquid Glass Tokens (Dark Luxury Default)
+   * Used selectively on nav, dropdowns, booking modal, filter chips & floating controls.
+   */
+  --glass-bg-nav: rgba(11, 10, 9, 0.34);
+  --glass-bg-nav-scrolled: rgba(14, 12, 10, 0.84);
+  --glass-bg-panel: rgba(16, 14, 12, 0.78);
+  --glass-bg-chip: rgba(18, 16, 14, 0.56);
+  --glass-bg-tinted: rgba(201, 164, 92, 0.14);
+  --glass-border-luminous: rgba(255, 248, 228, 0.16);
+  --glass-border-gold: rgba(201, 164, 92, 0.3);
+  --glass-highlight-top: rgba(255, 248, 230, 0.24);
+  --glass-highlight-bottom: rgba(201, 164, 92, 0.14);
+  --glass-shadow-panel: var(--shadow-glass);
+  --glass-shadow-nav: var(--shadow-floating);
+  --glass-droplet-bg: linear-gradient(
+    180deg,
+    rgba(255, 248, 228, 0.14) 0%,
+    rgba(201, 164, 92, 0.13) 55%,
+    rgba(201, 164, 92, 0.07) 100%
+  );
+}
+
+/* Light-surface overrides for cream sections (Services, Why Choose Us, Reviews) */
+.theme-light,
+.glass-theme-light {
+  --shadow-soft:
+    0 1px 3px rgba(28, 24, 20, 0.04),
+    0 6px 16px rgba(28, 24, 20, 0.05);
+  --shadow-card:
+    0 2px 6px rgba(28, 24, 20, 0.04),
+    0 12px 30px rgba(28, 24, 20, 0.06);
+  --shadow-elevated:
+    0 6px 16px rgba(28, 24, 20, 0.06),
+    0 20px 44px rgba(28, 24, 20, 0.11);
+  --shadow-floating:
+    0 8px 20px rgba(28, 24, 20, 0.08),
+    0 24px 52px rgba(28, 24, 20, 0.12);
+  --shadow-gold:
+    0 3px 10px rgba(28, 24, 20, 0.08),
+    0 8px 22px rgba(156, 121, 56, 0.18);
+  --shadow-gold-hover:
+    0 6px 14px rgba(28, 24, 20, 0.1),
+    0 12px 28px rgba(156, 121, 56, 0.28);
+  --shadow-glass:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(28, 24, 20, 0.06),
+    0 10px 28px rgba(28, 24, 20, 0.08),
+    0 20px 44px rgba(28, 24, 20, 0.06);
+  --glass-bg-nav: rgba(248, 244, 236, 0.64);
+  --glass-bg-nav-scrolled: rgba(248, 244, 236, 0.86);
+  --glass-bg-panel: rgba(252, 249, 243, 0.82);
+  --glass-bg-chip: rgba(255, 252, 245, 0.62);
+  --glass-bg-tinted: rgba(201, 164, 92, 0.18);
+  --glass-border-luminous: rgba(156, 121, 56, 0.22);
+  --glass-border-gold: rgba(156, 121, 56, 0.32);
+  --glass-highlight-top: rgba(255, 255, 255, 0.88);
+  --glass-highlight-bottom: rgba(28, 24, 20, 0.06);
+  --glass-shadow-panel: var(--shadow-glass);
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-soft: var(--obsidian-soft);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-border: var(--charcoal-border);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-cream-border: var(--cream-border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-sand: var(--sand);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), "Segoe UI", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-floating: var(--shadow-floating);
+  --shadow-gold: var(--shadow-gold);
+  --shadow-gold-hover: var(--shadow-gold-hover);
+  --shadow-glass: var(--shadow-glass);
+  --shadow-modal: var(--shadow-modal);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(201, 164, 92, 0.35);
+  color: #ffffff;
+}
+
+/* Smooth scroll-reveal utility controlled by ScrollReveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero subtle entrance animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle slow Ken Burns zoom on hero background */
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 18s ease-out forwards;
+}
+
+/* Gentle scroll indicator bounce */
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.45;
+  }
+}
+
+.animate-scroll-pulse {
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
+/* Gold shimmer underline used on primary section accents */
+.gold-divider {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ==========================================================================
+   Tiered Frosted Glass Utilities (used selectively on nav + dropdown menus)
+   ========================================================================== */
+@layer components {
+  /* Reusable Elevation & Button Feedback Utilities (200–280ms smooth transitions) */
+  .elevation-soft {
+    box-shadow: var(--shadow-soft);
+    transition:
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease;
+  }
+
+  .elevation-card {
+    box-shadow: var(--shadow-card);
+    transition:
+      box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.26s ease;
+  }
+
+  .elevation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .elevation-combo {
+    box-shadow:
+      var(--shadow-card),
+      0 0 28px rgba(201, 164, 92, 0.08);
+    transition:
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease;
+  }
+
+  .elevation-combo:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--shadow-elevated),
+      0 0 40px rgba(201, 164, 92, 0.16);
+  }
+
+  .elevation-modal {
+    box-shadow: var(--shadow-modal);
+  }
+
+  .btn-cta-gold {
+    box-shadow: var(--shadow-gold);
+    transition:
+      background-color 0.22s ease,
+      box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-cta-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-gold-hover);
+  }
+
+  .btn-cta-gold:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass-nav {
+    background: var(--glass-bg-nav);
+    border-bottom: 1px solid rgba(255, 248, 228, 0.08);
+    -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    backdrop-filter: blur(12px) saturate(1.25);
+  }
+
+  .glass-nav-scrolled {
+    background: var(--glass-bg-nav-scrolled);
+    border-bottom: 1px solid var(--glass-border-gold);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 230, 0.14),
+      var(--glass-shadow-nav);
+    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    backdrop-filter: blur(20px) saturate(1.45);
+  }
+
+  .glass-panel {
+    background: var(--glass-bg-panel);
+    border: 1px solid var(--glass-border-luminous);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight-top),
+      inset 0 -1px 0 var(--glass-highlight-bottom),
+      var(--glass-shadow-panel);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+
+  .glass-chip {
+    background: var(--glass-bg-chip);
+    border: 1px solid var(--glass-border-luminous);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight-top),
+      0 4px 12px rgba(0, 0, 0, 0.08);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+  }
+
+  .glass-tinted {
+    background: var(--glass-bg-tinted);
+    border: 1px solid var(--glass-border-gold);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 228, 0.2),
+      inset 0 -1px 0 rgba(156, 121, 56, 0.18);
+    -webkit-backdrop-filter: blur(14px) saturate(1.45);
+    backdrop-filter: blur(14px) saturate(1.45);
+  }
+
+  /* Optical Liquid Glass (.nimbus-nav) — 3-Layer Isolation Stack */
+  .nimbus-nav {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--glass-border-luminous);
+    box-shadow: var(--glass-shadow-panel);
+  }
+
+  .nimbus-nav__refract {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    /* Lightweight default for mobile, Safari, Firefox & non-Chromium browsers */
+    -webkit-backdrop-filter: blur(18px) saturate(1.38) brightness(1.03);
+    backdrop-filter: blur(18px) saturate(1.38) brightness(1.03);
+  }
+
+  .nimbus-nav__tint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      165deg,
+      rgba(18, 15, 12, 0.74) 0%,
+      rgba(14, 12, 10, 0.82) 48%,
+      rgba(10, 9, 8, 0.9) 100%
+    );
+    /* Subtle specular inset rim lighting */
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight-top),
+      inset 1px 0 0 rgba(255, 248, 228, 0.11),
+      inset -1px 0 0 rgba(255, 248, 228, 0.09),
+      inset 0 -1px 0 var(--glass-highlight-bottom);
+  }
+
+  .nimbus-nav__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Subtle glossy droplet indicator inside the desktop Services dropdown */
+  .nimbus-droplet {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 3.5rem;
+    border-radius: 0.875rem;
+    pointer-events: none;
+    background: var(--glass-droplet-bg);
+    border: 1px solid rgba(255, 248, 228, 0.2);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 236, 0.34),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.24),
+      0 4px 14px rgba(0, 0, 0, 0.22);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .nimbus-droplet::after {
+    content: "";
+    position: absolute;
+    inset: 1px 16% auto 16%;
+    height: 36%;
+    border-radius: 9999px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 236, 0.22) 0%,
+      rgba(255, 250, 236, 0) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+/* Desktop Chromium only: gentle optical refraction (disabled on mobile/touch for performance) */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  @supports (backdrop-filter: url("#nimbus-refract")) and (not (-moz-appearance: none)) {
+    .nimbus-nav__refract {
+      -webkit-backdrop-filter: blur(14px) url("#nimbus-refract") saturate(1.4) brightness(1.04);
+      backdrop-filter: blur(14px) url("#nimbus-refract") saturate(1.4) brightness(1.04);
+    }
+  }
+}
+
+/* Lighter blur on mobile devices to preserve smooth 60fps scrolling */
+@media (max-width: 1023px) {
+  .glass-panel {
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+  .glass-nav-scrolled {
+    -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    backdrop-filter: blur(12px) saturate(1.25);
+  }
+}
+
+/* Solid translucent fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-nav-scrolled,
+  .glass-panel,
+  .nimbus-nav__tint {
+    background: rgba(14, 12, 10, 0.94);
+  }
+  .glass-theme-light .glass-chip {
+    background: rgba(248, 244, 236, 0.96);
+  }
+}
+
+/* Firefox explicit frosted blur fallback */
+@-moz-document url-prefix() {
+  .nimbus-nav__refract {
+    backdrop-filter: blur(18px) saturate(1.32);
+  }
+}
+
+/* Safari explicit frosted blur fallback */
+@supports (-webkit-touch-callout: none) {
+  .nimbus-nav__refract {
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    backdrop-filter: blur(18px) saturate(1.35);
+  }
+}
+
+/* Dropdown menu smooth entry (no lingering transform on .nimbus-nav) */
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.animate-dropdown-reveal {
+  animation: dropdownReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .animate-hero-up,
+  .animate-slow-zoom,
+  .animate-scroll-pulse,
+  .animate-dropdown-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nimbus-droplet {
+    transition: none !important;
+  }
+
+  .elevation-soft,
+  .elevation-card,
+  .elevation-combo,
+  .btn-cta-gold {
+    transition: none !important;
+  }
+
+  .elevation-card:hover,
+  .elevation-combo:hover,
+  .btn-cta-gold:hover,
+  .btn-cta-gold:active {
+    transform: none !important;
+  }
+}
